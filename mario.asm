@@ -5,9 +5,6 @@
 ;
 ;  Team:  Member 1 - Sidra Noureen (25F-3020)
 ;         Member 2 - Tuba Fatima   (25F-3058)
-;
-;  A 16-bit x86 real mode game (.COM file) for DOSBox.
-;  Build:  nasm src/mario.asm -I src/ -o MARIO.COM    (or build.bat)
 ;  Run:    MARIO.COM                                  (or run.bat)
 ;
 ;  Files:  mario.asm            constants, data tables, sprites, level map
