@@ -5,7 +5,6 @@
 ;
 ;  Team:  Member 1 - Sidra Noureen (25F-3020)
 ;         Member 2 - Tuba Fatima   (25F-3058)
-;  Run:    MARIO.COM                                  (or run.bat)
 ;
 ;  Files:  mario.asm            constants, data tables, sprites, level map
 ;          module1_core.inc     Member 1: start-up, interrupts, game states
