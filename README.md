@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/01_title_screen.png" width="720" alt="Super Mario Engine title screen">
+<img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/01_title_screen.png" width="720" alt="Super Mario Engine title screen">
 
 # 🍄 SUPER MARIO ENGINE
 
@@ -47,31 +47,31 @@ Mario runs, jumps and stomps across a scrolling level. He collects coins and mus
 <table>
   <tr>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/Yf253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/02_gameplay_hud.png" width="400" alt="Gameplay with HUD"><br>
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/02_gameplay_hud.png" width="400" alt="Gameplay with HUD"><br>
       <sub><b>Gameplay with HUD</b></sub>
     </td>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/03_scrolling.png" width="400" alt="Scrolling camera"><br>
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/03_scrolling.png" width="400" alt="Scrolling camera"><br>
       <sub><b>Scrolling Camera</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/04_super_mario.png" width="400" alt="Super Mario"><br>
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/04_super_mario.png" width="400" alt="Super Mario"><br>
       <sub><b>Super Mario (2 hearts)</b></sub>
     </td>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/05_enemies_shell.png" width="400" alt="Enemies and shell"><br>
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/05_enemies_shell.png" width="400" alt="Enemies and shell"><br>
       <sub><b>Enemies and Shell</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/06_flag_pole.png" width="400" alt="Flag pole"><br>
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/06_flag_pole.png" width="400" alt="Flag pole"><br>
       <sub><b>Flag Pole</b></sub>
     </td>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/07_level_complete.png" width="400" alt="Level complete"><br>
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/07_level_complete.png" width="400" alt="Level complete"><br>
       <sub><b>Level Complete</b></sub>
     </td>
   </tr>
@@ -162,7 +162,7 @@ All `.inc` files must be in the same folder as `mario.asm`.
 | `HERO.inc` | Mario movement, collision, camera and score |
 | `ENEMIES.inc` | Enemies, shells, game rules, death and win sequences |
 | `MARIO.COM` | The assembled game, ready to run |
-| `screenshots/` | Images used in this README |
+| `01_title_screen.png` to `07_level_complete.png` | Screenshots used in this README |
 
 ---
 
