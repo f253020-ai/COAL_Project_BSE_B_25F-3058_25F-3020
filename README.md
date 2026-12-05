@@ -1,80 +1,97 @@
-# COAL_Project_BSE_B_25F-3058_25F-3020
-Super Mario Engine: a 16-bit side-scrolling platform game written in x86 Assembly (NASM) for DOSBox. COAL Semester Project, FAST-NUCES Chiniot-Faisalabad.
 <div align="center">
+
+<img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/01_title_screen.png" width="720" alt="Super Mario Engine title screen">
 
 # 🍄 SUPER MARIO ENGINE
 
-### A 16-bit platform game written in x86 Assembly (NASM + DOSBox)
+**A 16-bit side-scrolling platform game written entirely in x86 Assembly**
 
-![Assembly](https://img.shields.io/badge/Language-x86%20Assembly-blue)
-![Assembler](https://img.shields.io/badge/Assembler-NASM-green)
-![Platform](https://img.shields.io/badge/Platform-DOSBox-orange)
-![Graphics](https://img.shields.io/badge/Graphics-VGA%20Mode%2013h-red)
+![Language](https://img.shields.io/badge/Language-x86%20Assembly-1f6feb?style=for-the-badge)
+![Assembler](https://img.shields.io/badge/Assembler-NASM-2ea043?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-DOSBox-f0883e?style=for-the-badge)
+![Graphics](https://img.shields.io/badge/Graphics-VGA%20Mode%2013h-da3633?style=for-the-badge)
 
-![Title Screen](screenshots/01_title_screen.png)
+[Description](#-about-the-project) •
+[Screenshots](#-screenshots) •
+[Features](#-features) •
+[Build and Run](#-build-and-run) •
+[Controls](#-controls) •
+[Team](#-team)
 
 </div>
 
 ---
 
-## 📖 Project Description
+## 📖 About the Project
 
-Super Mario Engine is a single-player side-scrolling platform game written
-entirely in x86 Assembly language. It runs in Real Mode on a 16-bit processor,
-is assembled with NASM and is played in DOSBox. No game engine, graphics library
-or high-level language code is used. Everything the player sees and touches is
-built by our team, instruction by instruction.
+Super Mario Engine is a single-player platform game built for the **EL2003 Computer Organization and Assembly Language** semester project at the National University of Computer & Emerging Sciences, Chiniot-Faisalabad Campus.
 
-The player controls a plumber-style hero who runs, jumps and stomps across a
-scrolling level. Mario collects coins and mushrooms, stomps or avoids enemies,
-breaks bricks and hits question blocks. He wins by touching the flag pole at the
-end of the level. He starts with 3 lives and loses them by touching enemies,
-falling into pits or running out of time.
+The game runs in Real Mode on a 16-bit processor, is assembled with **NASM** and is played in **DOSBox**. No game engine, graphics library or high-level language is used. The screen, the keyboard, the clock, every sprite and every rule is built by our team, instruction by instruction.
 
-**Course:** EL2003 Computer Organization and Assembly Language
-**University:** National University of Computer & Emerging Sciences, Chiniot-Faisalabad Campus
+Mario runs, jumps and stomps across a scrolling level. He collects coins and mushrooms, breaks bricks, and fights Goombas and Koopa Troopas. He wins by touching the flag pole. He starts with 3 lives and loses them by touching enemies, falling into pits or running out of time.
 
----
+<div align="center">
 
-## 👥 Team
+| 🧱 Level | 🎞️ Speed | 🖥️ Screen | 👾 Enemies |
+|:---:|:---:|:---:|:---:|
+| 60 x 12 tiles | 30 frames per second | 320 x 200, 256 colours | Goomba and Koopa |
 
-| Name | Roll Number | Modules Built |
-|------|-------------|---------------|
-| Tuba Fatima | 25F-3058 | Modules 2, 4, 5, 11 and parts of 3, 6, 10, 13, 15 |
-| Sidra Noureen | 25F-3020 | Modules 1, 7, 8, 9, 12, 14 and parts of 3, 6, 10, 13, 15 |
-
-**Section:** BSE-B
-**Instructor:** Muhammad Talha Dar
+</div>
 
 ---
 
-## 🎮 Gameplay Screenshots
+## 📸 Screenshots
 
-| Gameplay with HUD | Scrolling Camera |
-|:---:|:---:|
-| ![Gameplay](screenshots/02_gameplay_hud.png) | ![Scrolling](screenshots/03_scrolling.png) |
+<div align="center">
 
-| Super Mario | Enemies and Shell |
-|:---:|:---:|
-| ![Super Mario](screenshots/04_super_mario.png) | ![Enemies](screenshots/05_enemies_shell.png) |
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/Yf253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/02_gameplay_hud.png" width="400" alt="Gameplay with HUD"><br>
+      <sub><b>Gameplay with HUD</b></sub>
+    </td>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/03_scrolling.png" width="400" alt="Scrolling camera"><br>
+      <sub><b>Scrolling Camera</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/04_super_mario.png" width="400" alt="Super Mario"><br>
+      <sub><b>Super Mario (2 hearts)</b></sub>
+    </td>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/05_enemies_shell.png" width="400" alt="Enemies and shell"><br>
+      <sub><b>Enemies and Shell</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/06_flag_pole.png" width="400" alt="Flag pole"><br>
+      <sub><b>Flag Pole</b></sub>
+    </td>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/f253020-ai/COAL_Project_BSE_B_25F-3058_25F-3020/main/screenshots/07_level_complete.png" width="400" alt="Level complete"><br>
+      <sub><b>Level Complete</b></sub>
+    </td>
+  </tr>
+</table>
 
-| Flag Pole | Level Complete |
-|:---:|:---:|
-| ![Flag Pole](screenshots/06_flag_pole.png) | ![Level Complete](screenshots/07_level_complete.png) |
+</div>
 
 ---
 
 ## ✨ Features
 
-- Small Mario and Super Mario with a health system (HP 1 and HP 2)
-- Two enemy types: Goomba and Koopa Troopa, with kickable and sliding shells
-- Stomp chain scoring, with a 1-UP on the 11th stomp
-- Coins, question blocks, bricks and a mushroom power-up
-- Flag pole scoring by height, and a time bonus on the Level Complete screen
-- Scoring, lives, countdown clock and HUD with hearts
-- Scrolling camera that never scrolls back, with clouds and bushes moving at half speed
-- Title, Playing, Paused, Dying, Life Lost, Level Complete and Game Over screens
-- Restart without relaunching, and a clean exit back to DOS
+- 🍄 Small Mario and Super Mario with a health system (HP 1 and HP 2)
+- 👾 Two enemy types: Goomba and Koopa Troopa, with kickable and sliding shells
+- 🔥 Stomp chain scoring, with a 1-UP on the 11th stomp
+- 🪙 Coins, question blocks, bricks and a mushroom power-up
+- 🚩 Flag pole scoring by height, and a time bonus on the Level Complete screen
+- ❤️ Score, lives, countdown clock and a HUD with hearts
+- 🎥 Scrolling camera that never scrolls back, with clouds and bushes moving at half speed
+- 🖼️ Title, Playing, Paused, Dying, Life Lost, Level Complete and Game Over screens
+- 🔁 Restart without relaunching, and a clean exit back to DOS
 
 ---
 
@@ -94,29 +111,11 @@ falling into pits or running out of time.
 
 ---
 
-## 📁 Project Files
+## 🔧 Build and Run
 
-| File | Purpose |
-|------|---------|
-| `mario.asm` | Main program: constants, data tables, sprites and the level map |
-| `CORE.inc` | Start-up, main loop, keyboard and timer interrupts, game states and screens |
-| `GRAPHICS.inc` | Frame buffer, sprites, tiles, text, numbers, HUD, clouds and bushes |
-| `HERO.inc` | Mario movement, collision, camera and score |
-| `ENEMIES.inc` | Enemies, shells, game rules, death and win sequences |
-| `MARIO.COM` | The assembled game, ready to run |
-| `screenshots/` | Images used in this README |
+**Tools:** NASM and DOSBox v0.74-3 or later.
 
----
-
-## 🔧 Tools Used
-
-- NASM (assembler)
-- DOSBox v0.74-3 or later
-
----
-
-## 🏗️ How to Build
-
+### Build
 1. Install NASM.
 2. Open a command prompt in the project folder.
 3. Run:
@@ -127,10 +126,7 @@ nasm -f bin mario.asm -o MARIO.COM
 
 All `.inc` files must be in the same folder as `mario.asm`.
 
----
-
-## ▶️ How to Run
-
+### Run
 1. Open DOSBox.
 2. Mount the project folder:
    ```
@@ -156,6 +152,20 @@ All `.inc` files must be in the same folder as `mario.asm`.
 
 ---
 
+## 📁 Project Files
+
+| File | Purpose |
+|------|---------|
+| `mario.asm` | Main program: constants, data tables, sprites and the level map |
+| `CORE.inc` | Start-up, main loop, keyboard and timer interrupts, game states and screens |
+| `GRAPHICS.inc` | Frame buffer, sprites, tiles, text, numbers, HUD, clouds and bushes |
+| `HERO.inc` | Mario movement, collision, camera and score |
+| `ENEMIES.inc` | Enemies, shells, game rules, death and win sequences |
+| `MARIO.COM` | The assembled game, ready to run |
+| `screenshots/` | Images used in this README |
+
+---
+
 ## 💾 Memory Choices
 
 - **Frame buffer:** The game is a .COM program, so its own 64 KB segment is full. The off-screen frame buffer (64,000 bytes) lives in the next free 64 KB segment, directly after our program segment (program segment + 1000h paragraphs). Everything in a frame is drawn there first, then copied to video memory (segment 0A000h) with one REP MOVSW.
@@ -167,6 +177,11 @@ All `.inc` files must be in the same folder as `mario.asm`.
 
 The game is driven by one state variable and a jump table.
 
+<details>
+<summary><b>Click to see all states</b></summary>
+
+<br>
+
 - **TITLE:** Shown at program start and after Game Over or Level Complete. Up/Down moves the highlight. Enter on START begins the game. Enter on EXIT, or Esc, leaves to DOS.
 - **PLAYING:** The game is running. P pauses it, Esc returns to the title, Mario dying moves to DYING, and touching the flag pole moves to WIN SEQUENCE.
 - **PAUSED:** Everything is frozen and "PAUSED" is shown over the picture. P resumes, Esc returns to the title.
@@ -176,6 +191,8 @@ The game is driven by one state variable and a jump table.
 - **LEVEL COMPLETE:** Shows score, coins and time bonus (time left x 50). Enter returns to the title.
 - **GAME OVER:** Shows the final score. Enter returns to the title.
 - **EXIT:** Restores the keyboard and timer vectors, returns to text mode and exits to DOS.
+
+</details>
 
 ---
 
@@ -194,13 +211,9 @@ These work during gameplay and are for testing only.
 
 - Clouds and bushes scroll at half the camera speed for a depth effect.
 
----
-
 ## 📝 Deviations from the Manual
 
 None. The rules and the physics constants follow the project manual and its Appendix A.5.
-
----
 
 ## ⚠️ Known Limitations
 
@@ -210,9 +223,24 @@ None. The rules and the physics constants follow the project manual and its Appe
 
 ---
 
+## 👥 Team
+
 <div align="center">
 
-Made by **Tuba Fatima (25F-3058)** and **Sidra Noureen (25F-3020)**
-Instructor: Muhammad Talha Dar | BSE-B | Fall 2026
+| Name | Roll Number | Modules Built |
+|:---:|:---:|:---|
+| **Tuba Fatima** | 25F-3058 | Modules 2, 4, 5, 11 and parts of 3, 6, 10, 13, 15 |
+| **Sidra Noureen** | 25F-3020 | Modules 1, 7, 8, 9, 12, 14 and parts of 3, 6, 10, 13, 15 |
+
+**Section:** BSE-B  |  **Instructor:** Muhammad Talha Dar
+
+</div>
+
+---
+
+<div align="center">
+
+Made with ❤️ in Assembly by **Tuba Fatima** and **Sidra Noureen**
+EL2003 Computer Organization and Assembly Language | Fall 2026
 
 </div>
