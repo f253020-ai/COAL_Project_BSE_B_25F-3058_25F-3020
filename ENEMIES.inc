@@ -18,6 +18,8 @@ HeroVsEnemies:
     push ax                             ; Mario's y speed
     push bx                             ; Mario's old y
     call HeroVsOne
+    push si                             ; bonus: was this shell just kicked?
+    call KickSoundCheck
     add si, ESIZE
     loop .next_record
     popa
@@ -50,8 +52,10 @@ HeroVsOne:
     cmp al, EN_MUSH
     jne .check_stomp
     mov byte [si+E_TYPE], 0             ; mushroom: +1000, Small becomes Super
+    call SfxPower                       ; bonus: power-up sound
+    push si
     push 1000
-    call AddScore
+    call AwardAtEntity                  ; +1000 floats up from the mushroom
     cmp word [hp], 2
     je .finish
     mov word [hp], 2
@@ -85,6 +89,7 @@ HeroVsOne:
     mov word [si+E_VX], 0
     mov word [si+E_TIM], KICK_TIME      ; grace: the shell stays still while Mario bounces
 .stomp_points:
+    push si                             ; the stomped enemy
     call StompPoints
     mov ax, BOUNCE
     cmp byte [keys+K_SPACE], 0
@@ -94,8 +99,9 @@ HeroVsOne:
     mov [hero+E_VY], ax
     jmp .finish
 .kick_shell:
+    push si
     push 400
-    call AddScore
+    call AwardAtEntity                  ; +400 floats up from the shell
     mov word [si+E_TIM], KICK_TIME      ; shell ignores Mario for 8 frames
     mov ax, SHELLV
     mov bx, [hero+E_X]
@@ -131,6 +137,7 @@ HurtMario:
     mov word [hero+E_H], 16
     add word [hero+E_Y], 16             ; feet stay at the same place
     mov word [invuln], INV_TIME
+    call SfxHurt                        ; bonus: hurt sound
     jmp .hurt_done
 .small_dies:
     push DIEV
@@ -151,6 +158,7 @@ StartDeath:
     mov byte [hero+E_GND], 0            ; jumping pose
     mov word [invuln], 0
     mov word [timer], 50                ; about 1.5 seconds
+    call SfxDeath                       ; bonus: death sound
     mov word [state], ST_DYING
     pop ax
     pop bp
@@ -169,14 +177,21 @@ StartWin:
     mov bx, 9
 .row_ok:
     shl bx, 1
+    mov ax, [flagx]
+    add ax, 24
+    push ax                             ; pop-up x: right of the pole
+    mov ax, [hero+E_Y]
+    sub ax, 10
+    push ax                             ; pop-up y: above Mario's head
     push word [flagpts+bx]
-    call AddScore
+    call AwardPoints                    ; flag points float up beside the pole
     mov ax, [flagx]
     sub ax, 6                           ; Mario holds the pole
     mov [hero+E_X], ax
     mov word [hero+E_VX], 0
     mov word [timer], 30                ; 1 second walking into the castle
     mov word [state], ST_WIN
+    call SfxFlag                        ; bonus: flag pole fanfare
     popa
     ret
 
@@ -301,8 +316,10 @@ EnemyContacts:
     cmp byte [si+E_TYPE], EN_SHELL
     jne .turn_away
     mov byte [di+E_TYPE], 0             ; the shell knocks the enemy out
+    call SfxShellKill                   ; bonus: shell kill sound
+    push di                             ; the enemy that was hit
     push 500
-    call AddScore
+    call AwardAtEntity                  ; +500 floats up from it
     jmp .skip_other
 .turn_away:
     mov ax, [si+E_VX]                   ; walk away from the other enemy

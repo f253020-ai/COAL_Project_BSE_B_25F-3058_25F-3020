@@ -20,6 +20,7 @@ DrawGame:
     call DrawMap
     call DrawEntities
     call DrawHero
+    call DrawPopups                     ; bonus: floating score numbers
     call DrawHUD
     push 0
     push 192
