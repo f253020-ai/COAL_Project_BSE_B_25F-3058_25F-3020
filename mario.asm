@@ -6,11 +6,18 @@
 ;  Team:  Member 1 - Sidra Noureen (25F-3020)
 ;         Member 2 - Tuba Fatima   (25F-3058)
 ;
+;  A 16-bit x86 real mode game (.COM file) for DOSBox.
+;  Build:  nasm src/mario.asm -I src/ -o MARIO.COM    (or build.bat)
+;  Run:    MARIO.COM                                  (or run.bat)
+;
 ;  Files:  mario.asm            constants, data tables, sprites, level map
 ;          module1_core.inc     Member 1: start-up, interrupts, game states
 ;          module2_graphics.inc Member 2: frame buffer, sprites, text, HUD
 ;          module3_hero.inc     Member 1: Mario, collision, camera, score
 ;          module4_enemies.inc  Member 2: enemies, shells, rules, death, win
+;          SOUND.inc            bonus: sound effects
+;          HISCORE.inc          bonus: saved high score (HISCORE.DAT)
+;          POPUP.inc            bonus: floating score pop-ups
 ; ================================================================
 [org 0x0100]
 
@@ -82,6 +89,15 @@ TIMER_DIV equ 39773             ; 1193182 / 30 = 30 timer ticks per second
 INV_TIME  equ 60                ; 2 seconds of blinking
 KICK_TIME equ 8                 ; frames a shell ignores Mario after a kick or stomp
 
+; floating score pop-up record (8 bytes), see POPUP.inc
+P_X       equ 0                 ; word: world x of the centre of the number
+P_Y       equ 2                 ; word: y of the top of the number (screen)
+P_VAL     equ 4                 ; word: points (0 = show "1UP")
+P_TIM     equ 6                 ; word: frames left (0 = free slot)
+PSIZE     equ 8
+MAXPOP    equ 8                 ; size of the pop-up table
+POP_TIME  equ 45                ; life of a pop-up: 1.5 seconds
+
 ; game states
 ST_TITLE  equ 0
 ST_PLAY   equ 1
@@ -112,6 +128,9 @@ K_C       equ 0x2e              ; debug: coins = 99
 %include "GRAPHICS.INC"
 %include "HERO.INC"
 %include "ENEMIES.INC"
+%include "SOUND.INC"                 ; bonus: sound effects
+%include "HISCORE.INC"               ; bonus: saved high score
+%include "POPUP.INC"                 ; bonus: floating score pop-ups
 ; ======================= variables ==============================
 bufseg    dw 0                  ; segment of the frame buffer
 oldkb     dd 0                  ; old INT 9 handler (offset, segment)
@@ -149,6 +168,7 @@ popy      dw 0
 poptime   dw 0
 hero      times ESIZE db 0      ; Mario's record
 enemies   times MAXEN*ESIZE db 0  ; Goombas, Koopas, shells, mushrooms
+popups    times MAXPOP*PSIZE db 0 ; floating score numbers (bonus)
 font      times 1024 db 0       ; copy of the BIOS 8x8 font
 map       times MAP_W*MAP_H db 0  ; working copy of the level
 

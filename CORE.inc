@@ -57,6 +57,7 @@ start:
     mov ax, 0x0013
     int 0x10                            ; VGA mode 13h: 320 x 200, 256 colours
     call SetPalette
+    call LoadHiScore                    ; bonus: read the saved high score
 
 ; save the old keyboard and timer handlers, then install ours
     mov ax, 0x3509
@@ -95,6 +96,7 @@ mainloop:
     mov bx, [state]
     shl bx, 1                           ; word table
     call [updtab+bx]                    ; update procedure of this state
+    call UpdatePopups                   ; bonus: floating score numbers rise
     cmp word [state], ST_EXIT
     je quit
     loop .update_loop
@@ -102,10 +104,13 @@ mainloop:
     shl bx, 1
     call [drawtab+bx]                   ; draw procedure of this state
     call CopyBuffer                     ; show the finished frame
+    call SoundTick                      ; bonus: next note of the sound effect
     jmp mainloop
 
 ; quit - give everything back to DOS (timer rate, both vectors, text mode)
 quit:
+    call CheckHiScore                   ; bonus: save the best score before leaving
+    call SoundOff                       ; bonus: speaker off on every exit
     mov al, 0x36
     out 0x43, al
     xor al, al
@@ -198,6 +203,7 @@ TitleUpd:
     cmp al, K_DOWN
     jne .check_select
 .toggle_item:
+    call SfxMenu                        ; bonus: menu sound
     xor word [menusel], 1               ; toggle START GAME / EXIT
     jmp .title_done
 .check_select:
@@ -283,12 +289,19 @@ TitleDraw:
     push spr_goomba
     push 0
     call DrawSprite
+    push 100                            ; bonus: high score line on the title
+    push 70
+    push 172
+    push BLACK
+    push 0
+    call DrawHiScore
     popa
     ret
 
 ; NewGame - score, coins and lives for a new game, then the level
 ; in: none   out: game variables   changes: none
 NewGame:
+    call NewGameHook                    ; bonus: start sound, clear "new record"
     mov word [scorelo], 0
     mov word [scorehi], 0
     mov word [coins], 0
@@ -311,6 +324,9 @@ ResetLevel:
     rep stosw
     mov di, hero                        ; empty Mario's record
     mov cx, ESIZE/2
+    rep stosw
+    mov di, popups                      ; bonus: no floating numbers left
+    mov cx, MAXPOP*PSIZE/2
     rep stosw
     mov si, enstart                     ; place the enemies from the start table
     mov di, enemies
@@ -363,6 +379,7 @@ PlayUpd:
 .check_esc:
     cmp al, K_ESC
     jne .check_debug_t
+    call CheckHiScore                   ; bonus: keep the best score when leaving a game
     mov word [state], ST_TITLE
     jmp .clear_key
 .check_debug_t:
@@ -415,6 +432,7 @@ PauseUpd:
 .check_esc:
     cmp al, K_ESC
     jne .pause_done
+    call CheckHiScore                   ; bonus: keep the best score when leaving a game
     mov word [state], ST_TITLE
 .pause_done:
     popa
@@ -448,6 +466,7 @@ DyingUpd:
     jnz .dying_done
     dec word [lives]
     mov word [state], ST_OVER
+    call HiScoreOnDeath                 ; bonus: game over tune + high score check
     cmp word [lives], 0
     je .dying_done
     mov word [state], ST_LOST
@@ -511,6 +530,7 @@ WinUpd:
     push ax
     call AddScore
     mov word [state], ST_DONE
+    call CheckHiScore                   ; bonus: save the score if it is a record
 .win_done:
     popa
     ret
@@ -561,6 +581,12 @@ DoneDraw:
     push word [bonus]
     push ax
     call DrawNumber                     ; time bonus
+    push 48                             ; bonus: high score line on level complete
+    push 56
+    push 160
+    push YELLOW
+    push 1
+    call DrawHiScore
     popa
     ret
 
@@ -576,6 +602,12 @@ OverDraw:
     call DrawBox
     push over_list
     call DrawList
+    push 72                             ; bonus: high score line on game over
+    push 88
+    push 192
+    push YELLOW
+    push 1
+    call DrawHiScore
     ret
 
 

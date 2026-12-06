@@ -71,6 +71,7 @@ UpdateMario:
     je .move_x                          ; no double jump
     mov word [hero+E_VY], JUMPV
     mov byte [jumplock], 1
+    call SfxJump                        ; bonus: jump sound
 .move_x:
     ; ---- move one axis at a time ----
     mov ax, [hero+E_Y]
@@ -83,6 +84,7 @@ UpdateMario:
     push hero
     call MoveY
     jnc .check_landing
+    call SfxBump                        ; bonus: head bump sound
     mov ax, [hero+E_X]                  ; head hit a tile: trigger the block
     add ax, 8                           ; above the centre of the head
     push ax
@@ -148,6 +150,13 @@ CheckPoint:
     cmp al, T_COIN
     jne .check_pole
     mov byte [map+bx], T_SKY            ; the coin disappears from the map
+    mov ax, [bp+6]
+    and ax, 0xfff0
+    add ax, 8
+    push ax                             ; pop-up x: centre of the coin tile
+    mov ax, [bp+4]
+    and ax, 0xfff0
+    push ax                             ; pop-up y: top of the coin tile
     call AddCoin
     jmp .point_done
 .check_pole:
@@ -178,21 +187,34 @@ HitBlock:
     cmp word [hp], 2
     jne .block_done                     ; Small Mario only bumps the brick
     mov byte [map+bx], T_SKY            ; Super Mario breaks it
+    call SfxBreak                       ; bonus: brick break sound
+    mov ax, [bp+6]
+    and ax, 0xfff0
+    add ax, 8
+    push ax                             ; pop-up x: centre of the brick
+    mov ax, [bp+4]
+    and ax, 0xfff0
+    sub ax, 10
+    push ax                             ; pop-up y: just above the brick
     push 50
-    call AddScore
+    call AwardPoints
     jmp .block_done
 .check_coin_block:
     cmp al, T_QCOIN
     jne .block_done
     mov byte [map+bx], T_EMPTY
-    call AddCoin
     mov ax, [bp+6]                      ; coin pops out above the block
     and ax, 0xfff0
     mov [popx], ax
+    add ax, 8
+    push ax                             ; pop-up x: centre of the block
     mov ax, [bp+4]
     and ax, 0xfff0
     sub ax, 16
     mov [popy], ax
+    sub ax, 4
+    push ax                             ; pop-up y: above the popping coin
+    call AddCoin
     mov word [poptime], 10
 .block_done:
     popa
@@ -200,6 +222,7 @@ HitBlock:
     ret 4
 .mushroom_block:
     mov byte [map+bx], T_EMPTY
+    call SfxItem                        ; bonus: mushroom appears
     mov si, enemies                     ; find a free slot for the mushroom
     mov cx, MAXEN
 .find_slot:
@@ -242,6 +265,7 @@ UpdateClock:
     cmp word [secticks], 30             ; 30 ticks = 1 second
     jb .clock_done
     mov word [secticks], 0
+    call CheckHiScore                   ; bonus: save a new record once per second
     dec word [gtime]
     jnz .clock_done
     push DIEV                           ; time is up: Mario dies
@@ -473,17 +497,24 @@ AddScore:
     ret 2
 
 ; AddCoin - coin: +200 points, 100 coins give an extra life
-; in: none   out: score, coins, lives   changes: none
+; in: world x of the centre, y of the top for the "200" pop-up (stack)
+; out: score, coins, lives, popups   changes: none
 AddCoin:
+    push bp
+    mov bp, sp
+    call SfxCoin                        ; bonus: coin sound
+    push word [bp+6]
+    push word [bp+4]
     push 200
-    call AddScore
+    call AwardPoints                    ; +200 and the floating "200"
     inc word [coins]
     cmp word [coins], 100
     jb .coin_done
     mov word [coins], 0
     call AddLife
 .coin_done:
-    ret
+    pop bp
+    ret 4
 
 ; AddLife - one extra life, never more than 99
 ; in: none   out: lives   changes: none
@@ -491,12 +522,27 @@ AddLife:
     cmp word [lives], 99
     jae .life_done
     inc word [lives]
+    call SfxOneUp                       ; bonus: extra life sound
+    push ax
+    mov ax, [hero+E_X]
+    add ax, 8
+    push ax                             ; floating "1UP" above Mario
+    mov ax, [hero+E_Y]
+    sub ax, 10
+    push ax
+    push 0                              ; 0 = show the text 1UP
+    call ScorePopup
+    pop ax
 .life_done:
     ret
 
 ; StompPoints - points of the stomp chain (11th stomp = 1-UP)
-; in: chain   out: score, chain   changes: none
+; in: the stomped enemy record (stack), chain   out: score, chain, popups
+; changes: none. The points float up from the enemy's head.
 StompPoints:
+    push bp
+    mov bp, sp
+    call SfxStomp                       ; bonus: stomp sound
     push bx
     mov bx, [chain]
     cmp bx, 10
@@ -505,11 +551,13 @@ StompPoints:
     jmp .chain_done
 .chain_points:
     shl bx, 1                           ; word table
+    push word [bp+4]                    ; the enemy record
     push word [chainpts+bx]
-    call AddScore
+    call AwardAtEntity
 .chain_done:
     inc word [chain]
     pop bx
-    ret
+    pop bp
+    ret 2
 
 
